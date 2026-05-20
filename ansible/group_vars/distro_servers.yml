@@ -1,0 +1,17 @@
+#
+# Group Variables for Distribution Servers
+#
+
+# Distribution user account
+distro_user: distro
+
+# Subdirrectory of distro_user's home where the web tree lives
+distro_dir: distro
+
+# Skeletal distribution tree
+distro_tree: [
+  'rpm/nightly',
+  'rpm/staging',
+  'debian/nightly',
+  'debian/staging',
+]

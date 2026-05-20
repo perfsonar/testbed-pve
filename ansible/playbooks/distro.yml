@@ -1,0 +1,86 @@
+#
+# Distro Web Server Playbook
+#
+
+# TODO: Would prefer to import other playooks here instead of main.yml
+
+# TODO: This should barf if not on an Alpine system
+
+- name: Install prerequisites
+  ansible.builtin.package:
+    name: '{{ package }}'
+  loop_control:
+    loop_var: package
+  with_items:
+      - lighttpd
+      - rsync
+      - py3-cryptography
+
+
+# Distribution account
+
+- name: Create the distribution account
+  ansible.builtin.user:
+    name: '{{ distro_user }}'
+    comment: perfSONAR Distributor
+    password: '*'
+
+- name: Get distribution user's home directory
+  shell: >
+    getent passwd {{ distro_user }}  | awk -F: '{ print $6 }'
+  changed_when: false
+  register: user_home
+
+- name: Make the .ssh directory
+  ansible.builtin.file:
+    dest: '{{ user_home.stdout }}/.ssh'
+    owner: '{{ distro_user }}'
+    group: '{{ distro_user }}'
+    mode: '0700'
+    state: directory
+
+- name: Make the authorized_keys file if it doesn't exist.
+  ansible.builtin.copy:
+    content: ''
+    dest: '{{ user_home.stdout }}/.ssh/authorized_keys'
+    force: false
+    owner: '{{ distro_user }}'
+    group: '{{ distro_user }}'
+    mode: '0600'
+
+- name: Build the distribution tree
+  ansible.builtin.file:
+    dest: '{{ user_home.stdout }}/{{ distro_dir }}/{{ subdir }}'
+    owner: '{{ distro_user }}'
+    group: '{{ distro_user }}'
+    mode: '0755'
+    state: directory
+  loop: '{{ distro_tree }}'
+  loop_control:
+    loop_var: subdir
+
+# Lighttpd
+
+- name: Install Lighttpd configuration
+  ansible.builtin.copy:
+    src: assets/distro/lighttpd.conf
+    dest: /etc/lighttpd
+    mode: "0640"
+    owner: root
+    group: root
+
+- name: Set document root
+  ansible.builtin.lineinfile:
+    path: /etc//lighttpd/lighttpd.conf
+    regexp: '^server.document-root\s+='
+    line: 'server.document-root = "{{ user_home.stdout }}/{{ distro_dir }}"'
+
+- name: Enable Lighttpd
+  ansible.builtin.service:
+    name: lighttpd
+    enabled: true
+    state: restarted
+
+### # TODO: Letsencrypt
+### # See https://docs.ansible.com/ansible/latest/collections/community/crypto/acme_certificate_module.html
+### # See https://github.com/geerlingguy/ansible-role-certbot

@@ -11,7 +11,7 @@ Template:
  * Whatever is appropriate
 
 Disks:
- * Disk Size: 32
+ * Disk Size: 8
  * Put storage on local-lvm
 
 CPU:

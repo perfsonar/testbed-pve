@@ -37,3 +37,11 @@
       with_items:
         - fail2ban
         - mesh
+
+- name: Distribution Servers
+  hosts: distro_servers
+  tasks:
+    - include_tasks: 'playbooks/{{ item }}.yml'
+      with_items:
+        - fail2ban
+        - distro

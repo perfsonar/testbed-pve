@@ -4,11 +4,11 @@
 
 [testpoints]
 #tb-el9-prod.ps.ns.internet2.edu
-tb-el9-prod-rebuild.ps.ns.internet2.edu
+#tb-el9-prod-rebuild.ps.ns.internet2.edu
 #tb-el9-staging.ps.ns.internet2.edu
 #tb-el9-staging-rebuild.ps.ns.internet2.edu
-#tb-d12-prod.ps.ns.internet2.edu
-#tb-d12-prod-rebuild.ps.ns.internet2.edu
+tb-d12-prod.ps.ns.internet2.edu
+tb-d12-prod-rebuild.ps.ns.internet2.edu
 #tb-d12-staging.ps.ns.internet2.edu
 #tb-d12-staging-rebuild.ps.ns.internet2.edu
 #tb-u22-prod.ps.ns.internet2.edu
@@ -26,3 +26,6 @@ tb-el9-prod-rebuild.ps.ns.internet2.edu
 #archive-prod.ps.ns.internet2.edu
 #archive-staging.ps.ns.internet2.edu
 #archive-nightly.ps.ns.internet2.edu
+
+[distro_servers]
+#download.ps.ns.internet2.edu
