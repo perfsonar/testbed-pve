@@ -41,14 +41,28 @@
 	    {
 		"name": "el9",
 		"label": "Alma 9",
-		"image": "TODO",
-		"enabled": true
+		"enabled": true,
+		"pve": {
+		    "image": "TODO",
+		    "family": "centos"
+		}
 	    },
 	    {
 		"name": "d12",
 		"label": "Debian 12",
-		"image": "TODO",
-		"enabled": false
+		"enabled": false,
+		"pve": {
+		    "image": "TODO",
+		    "family": "debian"
+		}
+	    },
+	    {
+		"name": "u24",
+		"label": "Ubuntu 24",
+		"pve": {
+		    "image": "TODO",
+		    "family": "ubuntu"
+		}
 	    }
 	],
 
