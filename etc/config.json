@@ -1,0 +1,107 @@
+{
+    "testbed": {
+	"name": "i2",
+	"label": "Internet2",
+	"prefix": "i2",
+	"machine_prefix": "ps-tb",
+	"fqdn_prefix": "tb",
+	"domain": "ps.dev.internet2.edu"
+    },
+    "networks": {
+	"a": {
+	    "ipv4": {
+		"#": ".193-222, subnet mask 255.255.255.224",
+		"cidr": "163.253.37.192/27",
+		"gateway": "163.253.37.193"
+	    },
+	    "ipv6": {
+		"cidr": "2001:0468:2620:0030::/64",
+		"gateway": "2001:0468:2620:0030::1"
+	    },
+	    "vlan": 290,
+	    "offset": 1
+	},
+	"b": {
+	    "ipv4": {
+		"#": "IPv4 163.253.37.160/27 (.161-190, subnet mask 255.255.255.224)",
+		"cidr": "163.253.37.160/27",
+		"gateway": "163.253.37.161"
+	    },
+	    "ipv6": {
+		"cidr": "2001:0468:2620:0031::/64",
+		"gateway": "2001:0468:2620:0031::1"
+	    },
+	    "vlan": 291,
+	    "offset": 1
+	}
+    },
+
+    "variants": {
+	"os": [
+	    {
+		"name": "el9",
+		"label": "Alma 9",
+		"image": "TODO",
+		"enabled": true
+	    },
+	    {
+		"name": "d12",
+		"label": "Debian 12",
+		"image": "TODO",
+		"enabled": false
+	    }
+	],
+
+	"repo": [
+	    {
+		"name": "nightly",
+		"label": "Nightly",
+		"enabled": false
+	    },
+	    {
+		"name": "staging",
+		"label": "Staging",
+		"enabled": false
+	    },
+	    {
+		"name": "prod",
+		"label": "Production"
+	    }
+	],
+
+	"rebuild": [
+	    {
+		"value": false,
+		"#suffix": "No suffix.",
+		"#label": "No label"
+	    },
+	    {
+		"value": true,
+		"suffix": "rb",
+		"label": "Rebuild"
+	    }
+	]
+    },
+
+    "hosts": {
+
+	"_default":  {
+	    "cores": 4,
+	    "ram": 8192,
+	    "network": "a",
+	    "bandwidth": 100000000,
+	    "ports": [
+		"48108/tcp"
+	    ],
+	    "repo": "production",
+	    "bundle": "testpoint",
+	    "add": [],
+	    "psconfg": {
+		"meshes": [
+		    "https://todo"
+		]
+	    },
+	    "rebuild": false
+	}
+    }
+}

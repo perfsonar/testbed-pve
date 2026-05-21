@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+
+# System PREP:
+# dnf -y install pip
+# pip install proxmoxer requests paramiko openssh_wrapper
+
+import json
+import proxmoxer
+import sys
+
+data = json.load(sys.stdin)
+
+class Proxmox(object):
+
+    def __init__(self, host='localhost', user='root@pam', password=None, verify_ssl=True):
+
+        self.proxmox = proxmoxer.ProxmoxAPI(
+            host=host,
+            user=user,
+            password=password,
+            verify_ssl=verify_ssl
+        )
+
+    def create_container(self):
+        assert False, 'Not implemented'
+
+    def nodes(self):
+
+        for node in self.proxmox.nodes.get():
+            for vm in self.proxmox.nodes(node["node"]).qemu.get():
+                print(f"{vm['vmid']}. {vm['name']} => {vm['status']}")
+
+
+
+class TestBedHost(object):
+
+    def __init__(self, testbed, os, repo, rebuild):
+
+        try:
+            prefix = f'''{testbed['machine_prefix']}-'''
+        except KeyError:
+            prefix = ''
+
+        try:
+            fqdn_prefix = f'''{testbed['fqdn_prefix']}-'''
+        except KeyError:
+            fqdn_prefix = ''
+
+        try:
+            rebuild_suffix = f'''-{rebuild['suffix']}'''
+        except KeyError:
+            rebuild_suffix = ''
+
+        try:
+            rebuild_label_suffix = f''' {rebuild['label']}'''
+        except KeyError:
+            rebuild_label_suffix = ''
+
+
+        self.general_name = f'''{os['name']}-{repo['name']}{rebuild_suffix}'''
+        self.container_name = f'''{prefix}{self.general_name}'''
+        # TODO: Handle KeyError
+        self.fqdn = f'''{fqdn_prefix}{self.general_name}.{testbed['domain']}'''
+        # TODO: Handle KeyError
+        self.label = f'''{testbed['label']} {os['label']} {repo['label']}{rebuild_label_suffix}'''
+        self.rebuild = rebuild.get('value', False)
+
+        print(self.general_name, self.container_name, self.fqdn, self.label, self.rebuild)
+
+
+#
+# Main Program
+#
+        
+testbed = data['testbed']
+for os in data['variants']['os']:
+    if not os.get('enabled', True):
+        continue
+    for repo in data['variants']['repo']:
+        if not repo.get('enabled', True):
+            continue
+        for rebuild in data['variants']['rebuild']:
+            if not rebuild.get('enabled', True):
+                continue
+            host = TestBedHost(testbed, os, repo, rebuild)
